@@ -23,7 +23,7 @@ BLACK_ATALHO = "black/index.html"
 # as três usam pgBF e se diferenciam pelo data-versao do site.js (bf_a, bf_b, bf_c)
 BF_VERSOES = {"black-friday/b/index.html": ("bf_b", "bf_quad_valor.jpg"), "black-friday/c/index.html": ("bf_c", "bf_quad_oferta.jpg")}
 PAGES += [BLACK_FRIDAY, *BF_VERSOES]
-BF_CONFIG = 'window.BF = { fim: "2026-11-30T23:59:59-03:00", oferta: "qu4x7j2d", preco: "499,99", parcela: "41,67", de: "860" };'
+BF_CONFIG = 'window.BF = { encerrada: true, fim: "2026-11-30T23:59:59-03:00", oferta: "qu4x7j2d", preco: "499,99", parcela: "41,67", de: "860" };'
 # páginas com Black Friday: bf.js no <head> (sem defer) e bf.css; as com faixa no topo levam a black-friday/
 BF_PAGINAS = ["index.html", "curso/index.html", "curso/b/index.html", "curso/versao-b/index.html", "curso/inscricao/index.html",
               "calculadora/index.html", "quiz/index.html", MATERIAIS_HUB, *MATERIAIS_PAGINAS, BLACK_FRIDAY, *BF_VERSOES]
@@ -587,7 +587,8 @@ def check_black_friday():
         erros.append(f"{rel}: deve ter os 10 módulos")
     if not (ROOT / "assets/img/og-black-friday.jpg").is_file():
         erros.append(f"{rel}: falta assets/img/og-black-friday.jpg (rode _catalogo/og.py og-black-friday.jpg)")
-    if "https://liviaoliveira.me/black-friday/" not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+    # campanha encerrada em 30/11/2026 (demanda 65a1424e): black-friday/ saiu do sitemap
+    if "https://liviaoliveira.me/black-friday/" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
         erros.append(f"{rel}: não está no sitemap.xml")
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")

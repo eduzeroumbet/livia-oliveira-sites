@@ -309,14 +309,14 @@ with sync_playwright() as p:
         ok(not any(vis.values()), f"depois do prazo: sem chips, faixa de números e vídeo ({vis})")
         page.close()
 
-        # o "terminou" começa escondido por CSS, antes de qualquer JS (e fora da árvore de acessibilidade)
+        # campanha encerrada (BF.encerrada, <html class="bf-fim">, demanda 65a1424e): sem JS já aparece o "terminou"
         ctx_sem_js = b.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
         page = ctx_sem_js.new_page()
         page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(BASE) else r.abort())
         page.goto(f"{BASE}/{caminho}", wait_until="load")
         disp = page.eval_on_selector_all("section.bf-terminou, .bf-topo--fim", "els => els.map(e => getComputedStyle(e).display)")
-        ok(disp == ["none", "none"], f"sem JS: bf-terminou e bf-topo--fim com display:none ({disp})")
-        ok("terminou" not in page.inner_text("body").lower(), "sem JS: \"terminou\" fora do texto lido")
+        ok("none" not in disp, f"sem JS: bf-terminou e bf-topo--fim visíveis ({disp})")
+        ok("terminou" in page.inner_text("body").lower() and "499,99" not in page.inner_text("body"), "sem JS: \"terminou\" na tela e sem R$ 499,99")
         ctx_sem_js.close()
 
     for caminho in ("black-friday/b/", "black-friday/c/"):

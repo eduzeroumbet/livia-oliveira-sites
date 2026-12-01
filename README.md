@@ -26,6 +26,8 @@ redireciona automaticamente para o domínio. `robots.txt` aponta para o `sitemap
 
 ## Black Friday 2026
 
+**Encerrada em 30/11/2026 às 23h59.** Desde 01/12 (demanda 65a1424e) `BF.encerrada = true` no `bf.js` e o `<html>` das 17 páginas vem com `class="bf-fim"`: o preço normal (R$ 860, 12x de R$ 71,67, oferta `n2h6k72h`) aparece com qualquer relógio e até sem JavaScript; `black-friday/` mostra "A Black Friday terminou" e saiu do sitemap. Para uma nova campanha: `BF.encerrada = false`, novo `BF.fim`, tirar o `class="bf-fim"` do `<html>` e subir o `?v=` do `bf.js`.
+
 Campanha do Carreira com Sentido decidida pelo Edu em 24/11/2026: oferta da Hotmart `qu4x7j2d` (R$ 499,99 à vista ou
 12x de R$ 41,67 sem juros) até segunda, 30/11/2026, às 23h59 de Brasília. Preço normal: oferta `n2h6k72h`, R$ 860 ou
 12x de R$ 71,67.
