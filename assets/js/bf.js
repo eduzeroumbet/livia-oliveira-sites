@@ -25,7 +25,7 @@
  * quando o hero sai da tela (o assets/css/bf.css esconde o botão enquanto o hero aparece; html.bf-io indica suporte
  * a IntersectionObserver, sem ele nada muda).
  */
-window.BF = { fim: "2026-11-30T23:59:59-03:00", oferta: "qu4x7j2d", preco: "499,99", parcela: "41,67", de: "860" };
+window.BF = { encerrada: true, fim: "2026-11-30T23:59:59-03:00", oferta: "qu4x7j2d", preco: "499,99", parcela: "41,67", de: "860" };
 /* valor numérico para os eventos (499.99) */
 window.BF.valor = Number(window.BF.preco.replace(/\./g, "").replace(",", "."));
 
@@ -45,7 +45,9 @@ window.BF.valor = Number(window.BF.preco.replace(/\./g, "").replace(",", "."));
   }
   function agora() { return Date.now() + desvio; }
 
-  window.bfAtiva = function () { return agora() <= fim; };
+  /* BF.encerrada (01/12/2026, demanda 65a1424e): campanha encerrada de vez, vale o preço normal em qualquer relógio.
+   * No modo de teste (?bf_agora em localhost) continua valendo a data simulada. */
+  window.bfAtiva = function () { return (teste || !window.BF.encerrada) && agora() <= fim; };
 
   var raiz = document.documentElement;
   function encerra() {
@@ -86,11 +88,12 @@ window.BF.valor = Number(window.BF.preco.replace(/\./g, "").replace(",", "."));
       }
     }, 1000);
   }
-  if (window.bfAtiva()) quandoPronto(inicia);
+  /* o <html> já vem com class="bf-fim" (preço normal sem JS); só sai se a Black Friday estiver valendo */
+  if (window.bfAtiva()) { raiz.classList.remove("bf-fim"); quandoPronto(inicia); }
   else raiz.classList.add("bf-fim");
 
   /* hora do servidor (fora do modo de teste): só corrige o relógio se a diferença passar de 60s */
-  if (!teste && window.fetch) {
+  if (!teste && !window.BF.encerrada && window.fetch) {
     var enviado = Date.now();
     fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
       var data = r.headers.get("Date");
