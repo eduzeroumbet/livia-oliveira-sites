@@ -589,7 +589,7 @@ def check_black_friday():
         erros.append(f"{rel}: falta assets/img/og-black-friday.jpg (rode _catalogo/og.py og-black-friday.jpg)")
     # campanha encerrada em 30/11/2026 (demanda 65a1424e): black-friday/ saiu do sitemap
     if "https://liviaoliveira.me/black-friday/" in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
-        erros.append(f"{rel}: não está no sitemap.xml")
+        erros.append(f"{rel}: não deve mais estar no sitemap.xml (campanha encerrada)")
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for rel, (versao, arte) in BF_VERSOES.items():
